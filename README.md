@@ -36,7 +36,7 @@ console receipt-v1  →  g402-receipt adapter  →  truth-record-v1 (witnessed, 
 | Offline verifier + CLI | LOCAL_ONLY (this repo, not on npm yet) | [packages/verify](packages/verify/README.md) |
 | External anchoring of segment roots | NOT_YET_AVAILABLE, coverage 0% | — |
 | Agent action authorization | PAYMENTS_ONLY | operator desk, private |
-| MCP server | NOT_YET_AVAILABLE | — |
+| MCP server | **LIVE** | https://twin.unykorn.org/mcp |
 | RWA workflows | NOT_OFFERED | — |
 
 ## Buy something in 60 seconds
