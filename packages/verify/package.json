@@ -4,9 +4,20 @@
   "description": "Offline verifier for genesis402-receipt-v1: schema, canonical hash, Ed25519 issuer signature, RFC 6962 inclusion proof, append-only lifecycle, policy and request/response binding. Zero dependencies.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://genesis402.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FTHTrading/402-truth.git",
+    "directory": "packages/verify"
+  },
   "engines": { "node": ">=24" },
-  "bin": { "g402-verify": "bin/g402-verify.ts" },
+  "bin": { "g402-verify": "./bin/g402-verify.ts" },
   "exports": { ".": "./src/index.ts" },
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test test/*.test.ts",
     "fixtures": "node test/make-fixtures.ts"

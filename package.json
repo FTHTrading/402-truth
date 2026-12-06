@@ -1,0 +1,32 @@
+{
+  "name": "402-truth",
+  "version": "1.0.0",
+  "description": "Genesis402 console producer toolkit (genesis402-receipt-v1) and zero-dependency offline verifier CLI.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://genesis402.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FTHTrading/402-truth.git"
+  },
+  "bin": {
+    "g402-verify": "./packages/verify/bin/g402-verify.ts"
+  },
+  "exports": {
+    ".": "./packages/verify/src/index.ts"
+  },
+  "files": [
+    "packages/verify/",
+    "spec/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test packages/verify/test/*.test.ts",
+    "claims": "node discovery/check-claims.cjs discovery"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,84 @@
+name: Genesis402 Receipt Verifier
+description: Offline verifier for genesis402-receipt-v1 receipts, bundles, inclusion proofs, lifecycle events, policies, and ledgers.
+inputs:
+  command:
+    description: Verification subcommand (receipt, bundle, chain, inclusion, lifecycle, policy, or all).
+    required: false
+    default: bundle
+  file:
+    description: Path to receipt, bundle, or ledger JSON/JSONL file to verify.
+    required: true
+  keys:
+    description: Optional path to trusted issuer keys JSON file.
+    required: false
+    default: ''
+  events:
+    description: Optional path to lifecycle events JSON file.
+    required: false
+    default: ''
+  segment:
+    description: Optional path to Merkle segment JSON file.
+    required: false
+    default: ''
+  rulepack:
+    description: Optional path to RulePack JSON file.
+    required: false
+    default: ''
+  request:
+    description: Optional path to request JSON file for request binding.
+    required: false
+    default: ''
+  response:
+    description: Optional path to response JSON file for response binding.
+    required: false
+    default: ''
+  at:
+    description: Optional ISO timestamp or "issuance" for lifecycle evaluation.
+    required: false
+    default: ''
+  trust_bundle_keys:
+    description: Set to "true" to pass --trust-bundle-keys when verifying a bundle.
+    required: false
+    default: 'false'
+  require_active:
+    description: Set to "true" to pass --require-active.
+    required: false
+    default: 'false'
+  json:
+    description: Set to "true" to print JSON output (--json).
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - name: Verify genesis402-receipt-v1 offline
+      shell: bash
+      env:
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_KEYS: ${{ inputs.keys }}
+        INPUT_EVENTS: ${{ inputs.events }}
+        INPUT_SEGMENT: ${{ inputs.segment }}
+        INPUT_RULEPACK: ${{ inputs.rulepack }}
+        INPUT_REQUEST: ${{ inputs.request }}
+        INPUT_RESPONSE: ${{ inputs.response }}
+        INPUT_AT: ${{ inputs.at }}
+        INPUT_TRUST_BUNDLE_KEYS: ${{ inputs.trust_bundle_keys }}
+        INPUT_REQUIRE_ACTIVE: ${{ inputs.require_active }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        args=("$INPUT_COMMAND" "$INPUT_FILE")
+        if [ -n "$INPUT_KEYS" ]; then args+=("--keys" "$INPUT_KEYS"); fi
+        if [ -n "$INPUT_EVENTS" ]; then args+=("--events" "$INPUT_EVENTS"); fi
+        if [ -n "$INPUT_SEGMENT" ]; then args+=("--segment" "$INPUT_SEGMENT"); fi
+        if [ -n "$INPUT_RULEPACK" ]; then args+=("--rulepack" "$INPUT_RULEPACK"); fi
+        if [ -n "$INPUT_REQUEST" ]; then args+=("--request" "$INPUT_REQUEST"); fi
+        if [ -n "$INPUT_RESPONSE" ]; then args+=("--response" "$INPUT_RESPONSE"); fi
+        if [ -n "$INPUT_AT" ]; then args+=("--at" "$INPUT_AT"); fi
+        if [ "$INPUT_TRUST_BUNDLE_KEYS" = "true" ]; then args+=("--trust-bundle-keys"); fi
+        if [ "$INPUT_REQUIRE_ACTIVE" = "true" ]; then args+=("--require-active"); fi
+        if [ "$INPUT_JSON" = "true" ]; then args+=("--json"); fi
+        node "${{ github.action_path }}/packages/verify/bin/g402-verify.ts" "${args[@]}"
