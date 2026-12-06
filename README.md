@@ -27,16 +27,16 @@ console receipt-v1  →  g402-receipt adapter  →  truth-record-v1 (witnessed, 
 
 | Capability | State | Where |
 |---|---|---|
-| x402 payment rail (Base USDC, XRPL XRP) | **LIVE** | https://twin.unykorn.org |
-| Machine discovery on the canonical host | **LIVE** (interim Worker; superseded at cut-over by the gateway in truth-adapters) | https://genesis402.com/.well-known/x402 · [agent.json](https://genesis402.com/.well-known/agent.json) · [openapi.json](https://genesis402.com/openapi.json) · [status.json](https://genesis402.com/status.json) · [pricing.json](https://genesis402.com/pricing.json) |
+| x402 witness gateway (`genesis402-receipt-v1` adapter `POST /witness/g402-receipt`) | **LIVE_LIMITED** (`UNANCHORED`, `LOCAL_VERIFIED`) | https://genesis402.com/.well-known/x402 · [status.json](https://genesis402.com/status.json) · [pricing.json](https://genesis402.com/pricing.json) · [openapi.json](https://genesis402.com/openapi.json) · [llms.txt](https://genesis402.com/llms.txt) |
+| x402 task rail (Base USDC, XRPL XRP) | **LIVE** | https://twin.unykorn.org |
 | Rail receipts (tx hash, replay-protected) | LIVE_LIMITED | returned by every paid call |
 | **Paid proof receipts** `POST /prove` (0.25 USDC): signed receipt-v1 for a digest, bound to your payment tx | **LIVE** | https://twin.unykorn.org/prove · keys at [/prove/keys](https://twin.unykorn.org/prove/keys) · lookup `/prove/receipts/{id}` |
-| Public canonical formats `truth-record-v1` / `truth-attestation-v1` | see truth-adapters | [FTHTrading/truth-adapters](https://github.com/FTHTrading/truth-adapters-) |
+| Public canonical formats `truth-record-v1` / `truth-attestation-v1` | see truth-adapters | [FTHTrading/truth-adapters-](https://github.com/FTHTrading/truth-adapters-) |
 | Console producer format `genesis402-receipt-v1` | **FROZEN** (producer profile) | [spec/genesis402-receipt-v1](spec/genesis402-receipt-v1/README.md) |
-| Offline verifier + CLI | LOCAL_ONLY (this repo, not on npm yet) | [packages/verify](packages/verify/README.md) |
+| Offline verifier + CLI (`@genesis402/verify`) | **LOCAL_ONLY** (offline verifier; never touches the network) | `npx github:FTHTrading/402-truth` · [packages/verify/bin/g402-verify.ts](packages/verify/bin/g402-verify.ts) · [action.yml](action.yml) |
 | External anchoring of segment roots | NOT_YET_AVAILABLE, coverage 0% | — |
 | Agent action authorization | PAYMENTS_ONLY | operator desk, private |
-| MCP server | NOT_YET_AVAILABLE | — |
+| MCP server (`io.github.FTHTrading/genesis402-mcp`) | **LIVE** (npm + Official MCP Registry) | `npx -y genesis402-mcp` (talks to `https://genesis402.com`) |
 | RWA workflows | NOT_OFFERED | — |
 
 ## Buy something in 60 seconds
@@ -58,6 +58,14 @@ Base USDC. The server sets the price; the payer never does.
 
 ## Verify a receipt without trusting anyone
 
+Run directly via `npx` without cloning:
+
+```bash
+npx github:FTHTrading/402-truth receipt path/to/receipt.json --keys path/to/keys.json
+```
+
+Or from a local checkout:
+
 ```bash
 node packages/verify/bin/g402-verify.ts bundle spec/genesis402-receipt-v1/examples/bundle-authorized.json --keys spec/genesis402-receipt-v1/examples/keys.json --at issuance
 # (a DRY_RUN authorization expires with its 15-minute validBefore; without --at issuance the same bundle reports EXPIRED, which is also correct)
@@ -68,6 +76,27 @@ cd packages/verify && node --test test/*.test.ts     # 21 tests, 14 of them must
 Zero dependencies. Node 24. Never touches the network. Checks schema, canonical hash, Ed25519 issuer
 signature, RFC 6962 inclusion proof, append-only lifecycle (revoked / superseded / expired), policy
 hash binding, request and response binding, ledger chain continuity, nonce reuse.
+
+### GitHub Action
+
+Verify a `genesis402-receipt-v1` receipt or bundle offline in CI using `uses: FTHTrading/402-truth@main`:
+
+```yaml
+- uses: FTHTrading/402-truth@main
+  with:
+    command: bundle
+    file: spec/genesis402-receipt-v1/examples/bundle-authorized.json
+    keys: spec/genesis402-receipt-v1/examples/keys.json
+    at: issuance
+```
+
+### Live MCP server
+
+Connect any MCP client to the live `https://genesis402.com` gateway using `io.github.FTHTrading/genesis402-mcp` (published on npm and the Official MCP Registry):
+
+```bash
+npx -y genesis402-mcp
+```
 
 ## Layout
 
