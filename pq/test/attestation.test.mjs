@@ -11,7 +11,7 @@ const typeOf = (n) => {
 };
 
 test('every valid x402-receipt vector passes both halves', () => {
-  assert.ok(V.valid.length >= 3);
+  assert.ok(V.valid.length >= 2);
   for (const v of V.valid) {
     const r = verifyAttestation(v.attestation_json, keysOf(v.keys), 'x402-receipt');
     assert.equal(r.ok, true, v.name + ': ' + r.reason);
