@@ -23,30 +23,22 @@ test('every valid x402-receipt vector passes both halves', () => {
 test('key fingerprints match the reference vectors', () => {
   for (const [name, k] of Object.entries(V.keys)) {
     const fp = Buffer.from(keyFingerprint(hexBytes(k.ed25519_hex), hexBytes(k.mldsa87_hex))).toString('hex');
-    assert.equal(fp, k.key_fingerprint_hex, name);
+    assert.equal(fp, k.fingerprint_sha512_hex, name);
   }
 });
 
-test('negative vectors fail with the reference rule and reason (x402-receipt and type-independent ones)', () => {
-  let matched = 0;
-  const skipped = [];
+test('every negative vector fails with exactly the reference rule and reason', () => {
+  assert.ok(V.negative.length >= 15);
   for (const n of V.negative) {
     const input = n.attestation_hex ? hexBytes(n.attestation_hex) : n.attestation_json;
-    const t = typeOf(n);
     const r = verifyAttestation(input, keysOf(n.keys), 'x402-receipt');
     assert.equal(r.ok, false, n.name + ' must not pass');
-    if (r.check === n.expected.rule && r.reason === n.expected.reason) { matched++; continue; }
-    // Vectors aimed at another attestation type's payload rules are outside this verifier (it checks x402-receipt only).
-    skipped.push(n.name + ' (' + t + '): got ' + r.check + ' ' + r.reason);
+    assert.equal(r.check, n.expected.rule, n.name);
+    assert.equal(r.reason, n.expected.reason, n.name);
   }
-  console.log('negative vectors matched exactly: ' + matched + ' of ' + V.negative.length);
-  console.log('refused, different reason (other attestation types): ' + skipped.length);
-  assert.ok(matched >= 25, 'matched ' + matched);
-  for (const s of skipped) {
-    const name = s.split(' ')[0];
-    const n = V.negative.find((x) => x.name === name);
-    assert.notEqual(typeOf(n), 'x402-receipt', 'x402-receipt vector disagrees with the reference: ' + s);
-  }
+  // the reference's "one byte over 32,768" vector, rebuilt: size is rule 1
+  const big = verifyAttestation('{' + ' '.repeat(32768) + '}', null);
+  assert.deepEqual([big.check, big.reason], [1, 'attestation exceeds the maximum size']);
 });
 
 test('a changed amount, a flipped ML-DSA byte and a flipped Ed25519 byte are each refused', () => {

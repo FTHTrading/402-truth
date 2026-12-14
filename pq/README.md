@@ -19,7 +19,7 @@ x402 receipt, offline, with public keys only.
 | ML-DSA-87 public key | 2,592 bytes (5,184 hex characters) |
 | **SHA-256 of the ML-DSA-87 public key** | `6b75b01902f58b924c3a0a774bf6c2728856da4174f98362cd174c8035a5dfe2` |
 | Ed25519 public key | `ee773564f52cead2f80f26800b8ce3f33b97ab24aa698fc098be28b7a986e369` |
-| Key fingerprint (SHA-512 over a domain tag, the Ed25519 key and the ML-DSA key) | `61962137da3de04aa814d246770a5cb0867e1f09df18a3c01c8f6d4c4c95f986c092e66a895384819f7a31cfd2fe5e6d9e2f7ec30b79013f51dafd299830c63e` |
+| Fingerprint of the key pair (SHA-512 over a domain tag, the Ed25519 key and the ML-DSA key) | `61962137da3de04aa814d246770a5cb0867e1f09df18a3c01c8f6d4c4c95f986c092e66a895384819f7a31cfd2fe5e6d9e2f7ec30b79013f51dafd299830c63e` |
 
 A copy of that response, as read on 2026-12-14, is in [`keys/live-twin-pq-keys.2026-12-14.json`](keys/live-twin-pq-keys.2026-12-14.json).
 **Do not trust the copy: pin the key yourself.** Fetch the URL, compute the SHA-256 of the ML-DSA key bytes, compare it
@@ -93,8 +93,8 @@ const verdict = await verifyPaidText(bodyText, {
   rules 1 to 6, `MLDSA87_CONTEXT = "UNYKORN-V2"`) on the public noble libraries, so it builds and runs from this repository alone.
 - `test/fixtures/attestation-vectors.json` holds the reference's public attestation vectors (public keys, signed
   attestations and refusals; the vector seeds are not copied). The port passes every valid x402-receipt vector and
-  refuses every negative vector; 35 of 46 negatives match the reference's rule and reason exactly, and the other 11 are
-  vectors for other attestation types, which this checker refuses as out of scope.
+  refuses every negative vector; 15 negative vectors are included and each fails with exactly the reference's rule and reason (the
+  reference has 46; the rest target other attestation types, which this checker refuses as out of scope).
 - ML-DSA-87 verification is also covered by the NIST ACVP vectors that run in the reference repository's CI.
 
 Status: the checker is published and tested against reference vectors. No dual-signed live receipt has been verified with

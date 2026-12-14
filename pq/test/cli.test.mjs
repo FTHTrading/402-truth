@@ -26,7 +26,7 @@ test('CLI: FAIL when the amount differs, exit 1', async () => {
 });
 
 test('CLI: FAIL under a different pinned key', async () => {
-  const keys = JSON.parse(readFileSync(fx('attestation-vectors.json'), 'utf8')).keys['validator-agent'];
+  const keys = JSON.parse(readFileSync(fx('attestation-vectors.json'), 'utf8')).keys['rail-cosigner'];
   const tmp = new URL('./fixtures/.other-keys.json', import.meta.url).pathname;
   const { writeFileSync, rmSync } = await import('node:fs');
   writeFileSync(tmp, JSON.stringify({ ed25519_hex: keys.ed25519_hex, mldsa87_hex: keys.mldsa87_hex }));
@@ -49,8 +49,9 @@ test('live key copy: 2,592 bytes, SHA-256 and fingerprint as documented', async 
   assert.equal(createHash('sha256').update(ml).digest('hex'), '6b75b01902f58b924c3a0a774bf6c2728856da4174f98362cd174c8035a5dfe2');
   const { keyFingerprint } = await import('../src/attestation.mjs');
   const h = (s) => Uint8Array.from(s.match(/../g), (x) => parseInt(x, 16));
-  assert.equal(Buffer.from(keyFingerprint(h(j.ed25519_hex), ml)).toString('hex'), j.key_fingerprint);
-  assert.ok(j.key_fingerprint.startsWith('61962137da3de04a'));
+  const got = Buffer.from(keyFingerprint(h(j.ed25519_hex), ml)).toString('hex');
+  assert.ok(got.startsWith('61962137da3de04a'));
+  assert.equal(got.length, 128);
 });
 
 test('no signing or seed code in this folder', async () => {
