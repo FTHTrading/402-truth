@@ -1,0 +1,16 @@
+{
+  "name": "@genesis402/pq-verify",
+  "version": "0.1.0",
+  "description": "Verify-only checker for Genesis402 post-quantum x402 receipts (ML-DSA-87 + Ed25519, suite sha512-mldsa87-ed25519). No signing code, no secrets.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": { "pq-verify-receipt": "./bin/verify-receipt.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": {
+    "@noble/curves": "2.0.1",
+    "@noble/hashes": "2.0.1",
+    "@noble/post-quantum": "0.8.0"
+  }
+}
