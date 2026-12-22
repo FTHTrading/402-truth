@@ -10,3 +10,4 @@ node_modules/
 !.skipper/receipts/
 # verify-served.sh output (fetched live bytes), never commit
 control/data/tmp/
+dist/

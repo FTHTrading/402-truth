@@ -33,7 +33,7 @@ console receipt-v1  →  g402-receipt adapter  →  truth-record-v1 (witnessed, 
 | **Paid proof receipts** `POST /prove` (0.25 USDC): signed receipt-v1 for a digest, bound to your payment tx | **LIVE** | https://twin.unykorn.org/prove · keys at [/prove/keys](https://twin.unykorn.org/prove/keys) · lookup `/prove/receipts/{id}` |
 | Public canonical formats `truth-record-v1` / `truth-attestation-v1` | see truth-adapters | [FTHTrading/truth-adapters-](https://github.com/FTHTrading/truth-adapters-) |
 | Console producer format `genesis402-receipt-v1` | **FROZEN** (producer profile) | [spec/genesis402-receipt-v1](spec/genesis402-receipt-v1/README.md) |
-| Offline verifier + CLI (`@genesis402/verify`) | **LOCAL_ONLY** (offline verifier; never touches the network) | `npx github:FTHTrading/402-truth` · [packages/verify/bin/g402-verify.ts](packages/verify/bin/g402-verify.ts) · [action.yml](action.yml) |
+| Offline verifier + CLI (`@genesis402/verify`) | **LOCAL_ONLY** (offline verifier; never touches the network) | `npx 402-truth` · [packages/verify/bin/g402-verify.ts](packages/verify/bin/g402-verify.ts) · [action.yml](action.yml) |
 | External anchoring of segment roots | NOT_YET_AVAILABLE, coverage 0% | — |
 | Agent action authorization | PAYMENTS_ONLY | operator desk, private |
 | MCP server (`io.github.FTHTrading/genesis402-mcp`) | **LIVE** (npm + Official MCP Registry) | `npx -y genesis402-mcp` (talks to `https://genesis402.com`) |
@@ -61,7 +61,7 @@ Base USDC. The server sets the price; the payer never does.
 Run directly via `npx` without cloning:
 
 ```bash
-npx github:FTHTrading/402-truth receipt path/to/receipt.json --keys path/to/keys.json
+npx 402-truth receipt path/to/receipt.json --keys path/to/keys.json
 ```
 
 Or from a local checkout:
@@ -73,7 +73,7 @@ node packages/verify/bin/g402-verify.ts receipt spec/genesis402-receipt-v1/examp
 cd packages/verify && node --test test/*.test.ts     # 21 tests, 14 of them must-fail vectors
 ```
 
-Zero dependencies. Node 24. Never touches the network. Checks schema, canonical hash, Ed25519 issuer
+Zero dependencies. The npm package needs Node 20 or later; running the TypeScript source needs Node 24. Never touches the network. Checks schema, canonical hash, Ed25519 issuer
 signature, RFC 6962 inclusion proof, append-only lifecycle (revoked / superseded / expired), policy
 hash binding, request and response binding, ledger chain continuity, nonce reuse.
 
