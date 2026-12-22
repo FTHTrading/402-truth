@@ -1,7 +1,7 @@
 {
   "name": "402-truth",
   "version": "1.0.0",
-  "description": "Genesis402 console producer toolkit (genesis402-receipt-v1) and zero-dependency offline verifier CLI.",
+  "description": "Offline verifier for Genesis402 receipts (genesis402-receipt-v1): schema, canonical hash, Ed25519 signature, inclusion proof and lifecycle. Zero dependencies, never touches the network.",
   "license": "MIT",
   "type": "module",
   "homepage": "https://genesis402.com",
@@ -10,23 +10,44 @@
     "url": "git+https://github.com/FTHTrading/402-truth.git"
   },
   "bin": {
-    "g402-verify": "./packages/verify/bin/g402-verify.ts"
+    "402-truth": "dist/bin/g402-verify.js",
+    "g402-verify": "dist/bin/g402-verify.js"
   },
   "exports": {
-    ".": "./packages/verify/src/index.ts"
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "packages/verify/",
+    "dist/",
     "spec/",
     "README.md",
     "LICENSE"
   ],
   "engines": {
-    "node": ">=24"
+    "node": ">=20"
   },
   "scripts": {
     "test": "node --test packages/verify/test/*.test.ts",
-    "claims": "node discovery/check-claims.cjs discovery"
+    "claims": "node discovery/check-claims.cjs discovery",
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "author": "UnyKorn LLC",
+  "types": "dist/src/index.d.ts",
+  "keywords": [
+    "x402",
+    "genesis402",
+    "receipt",
+    "verifier",
+    "ed25519",
+    "offline"
+  ],
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.19.1"
+  }
 }

@@ -7,7 +7,7 @@ export function nodeHash(l: Buffer, r: Buffer): Buffer { return sha256(Buffer.co
 
 export function verifyProof(leafHex: string, path: ProofStep[], rootHex: string): boolean {
   if (!Array.isArray(path)) return false;
-  let h = Buffer.from(leafHex, 'hex');
+  let h: Buffer = Buffer.from(leafHex, 'hex');
   for (const step of path) {
     if (!step || typeof step.hash !== 'string' || (step.side !== 'left' && step.side !== 'right')) return false;
     const s = Buffer.from(step.hash, 'hex');

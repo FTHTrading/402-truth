@@ -15,7 +15,7 @@
 // --json            print the verdict as one JSON object
 //
 // Exit codes: 0 PASS, 1 FAIL, 2 usage error. Settlement is always listed as UNCHECKED: this tool reads no chain.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -109,7 +109,8 @@ export async function main(argv, io = {}) {
   return view.result === 'PASS' ? 0 : 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+// npm installs this file behind a symlink (node_modules/.bin), so compare real paths. Without this it would exit 0 unchecked.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (e) => {

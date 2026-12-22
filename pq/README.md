@@ -31,6 +31,16 @@ node -e "const j=require('./pq-keys.json');console.log(require('crypto').createH
 # expect: 6b75b019...5dfe2  2592
 ~~~
 
+## Run it from npm
+
+~~~bash
+npx genesis402-pq-verify paid-body.json \
+  --expect payer=0x...,payee=0x...,amount=5000,asset=0x...,network=eip155:8453,requestId=0x... \
+  --facilitator-keys pq-keys.json
+~~~
+
+It reads two local files and makes no network call. Test fixtures are in the repository, not in the npm package.
+
 ## Install and test
 
 ~~~bash
@@ -67,7 +77,7 @@ node bin/verify-receipt.mjs test/fixtures/example-paid-body.json \
 From code:
 
 ~~~js
-import { verifyPaidText } from './src/index.mjs';
+import { verifyPaidText } from 'genesis402-pq-verify';
 const verdict = await verifyPaidText(bodyText, {
   facilitatorKeys: { ed25519_hex, mldsa87_hex },          // the pinned public keys
   expect: { payer, payee, amount, asset, network, requestId },
