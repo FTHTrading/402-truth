@@ -2,7 +2,7 @@
   "name": "402-truth",
   "version": "1.0.0",
   "description": "Genesis402 console producer toolkit (genesis402-receipt-v1) and zero-dependency offline verifier CLI.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "homepage": "https://genesis402.com",
   "repository": {

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Offline verifier for genesis402-receipt-v1: schema, canonical hash, Ed25519 issuer signature, RFC 6962 inclusion proof, append-only lifecycle, policy and request/response binding. Zero dependencies.",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://genesis402.com",
   "repository": {
     "type": "git",

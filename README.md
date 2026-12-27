@@ -128,5 +128,5 @@ inspectable.
 
 ## License
 
-MIT. Producer spec frozen 2026-09-13; changes go in `genesis402-receipt-v2`. The public contract lives in
+All rights reserved, see `LICENSE`. Producer spec frozen 2026-09-13; changes go in `genesis402-receipt-v2`. The public contract lives in
 truth-adapters (ADR-0006); this repo adapts to it, not the other way round.
