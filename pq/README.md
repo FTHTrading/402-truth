@@ -102,4 +102,4 @@ it yet; see https://twin.unykorn.org/receipts for the current rail state. Not in
 
 ## License
 
-MIT, as the rest of this repository. See [`LICENSE`](LICENSE).
+All rights reserved, as the rest of this repository. See [`LICENSE`](LICENSE).
