@@ -1,4 +1,4 @@
-Contact: mailto:security@unykorn.org
+Contact: mailto:support@unykorn.org
 Expires: 2027-09-13T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://genesis402.com/.well-known/security.txt
